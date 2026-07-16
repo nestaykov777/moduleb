@@ -1,0 +1,67 @@
+(self["webpackChunkmod_b"] = self["webpackChunkmod_b"] || []).push([["src_Screen_tsx"], {
+75051: (function (__unused_rspack_module, exports, __webpack_require__) {
+Object.defineProperty(exports, "__esModule", ({
+    value: true
+}));
+Object.defineProperty(exports, "default", ({
+    enumerable: true,
+    get: function() {
+        return Screen;
+    }
+}));
+var _sliced_to_array = __webpack_require__(63095);
+var _jsxruntime = __webpack_require__(96320);
+var _react = __webpack_require__(1343);
+var _reactnative = __webpack_require__(35912);
+function Screen() {
+    var _useState = _sliced_to_array._((0, _react.useState)(''), 2), name = _useState[0], setName = _useState[1];
+    return /*#__PURE__*/ (0, _jsxruntime.jsxs)(_reactnative.View, {
+        style: styles.container,
+        children: [
+            /*#__PURE__*/ (0, _jsxruntime.jsx)(_reactnative.Text, {
+                style: styles.title,
+                children: "Mod B"
+            }),
+            /*#__PURE__*/ (0, _jsxruntime.jsx)(_reactnative.TextInput, {
+                style: styles.input,
+                placeholder: "type your name",
+                value: name,
+                onChangeText: setName
+            }),
+            /*#__PURE__*/ (0, _jsxruntime.jsx)(_reactnative.Text, {
+                style: styles.text,
+                children: name ? `hello, ${name}` : 'waiting for input…'
+            })
+        ]
+    });
+}
+var styles = _reactnative.StyleSheet.create({
+    container: {
+        padding: 24,
+        alignItems: 'center',
+        backgroundColor: '#fff2ec',
+        borderRadius: 12
+    },
+    title: {
+        fontSize: 18,
+        fontWeight: '600'
+    },
+    input: {
+        marginTop: 12,
+        width: 200,
+        borderWidth: 1,
+        borderColor: '#d9c3b8',
+        borderRadius: 8,
+        paddingHorizontal: 10,
+        paddingVertical: 6,
+        backgroundColor: '#fff'
+    },
+    text: {
+        marginTop: 8
+    }
+});
+
+
+}),
+
+}]);//# sourceMappingURL=src_Screen_tsx.chunk.bundle.map?platform=ios
