@@ -1,0 +1,160 @@
+(self["webpackChunkmod_b"] = self["webpackChunkmod_b"] || []).push([["__federation_expose_Screen"], {
+75051: (function (__unused_rspack_module, exports, __webpack_require__) {
+Object.defineProperty(exports, "__esModule", ({
+    value: true
+}));
+Object.defineProperty(exports, "default", ({
+    enumerable: true,
+    get: function() {
+        return Screen;
+    }
+}));
+var _jsxruntime = __webpack_require__(96320);
+var _navigation = __webpack_require__(64341);
+function Screen(ref) {
+    var onExit = ref.onExit;
+    return /*#__PURE__*/ (0, _jsxruntime.jsx)(_navigation.Navigator, {
+        onExit: onExit
+    });
+}
+
+
+}),
+64341: (function (__unused_rspack_module, exports, __webpack_require__) {
+Object.defineProperty(exports, "__esModule", ({
+    value: true
+}));
+function _export(target, all) {
+    for(var name in all)Object.defineProperty(target, name, {
+        enumerable: true,
+        get: Object.getOwnPropertyDescriptor(all, name).get
+    });
+}
+_export(exports, {
+    get Navigator () {
+        return Navigator;
+    },
+    get useExit () {
+        return useExit;
+    }
+});
+var _interop_require_default = __webpack_require__(47198);
+var _jsxruntime = __webpack_require__(96320);
+var _native = __webpack_require__(46652);
+var _nativestack = __webpack_require__(24190);
+var _react = __webpack_require__(92704);
+var _HomeScreen = /*#__PURE__*/ _interop_require_default._(__webpack_require__(1256));
+// Home is the root of this stack, so it has no navigation-provided back
+// button to attach an "exit to host" action to — the screen reads this via
+// useExit() and sets it on its own header with navigation.setOptions().
+var ExitContext = /*#__PURE__*/ (0, _react.createContext)(undefined);
+function useExit() {
+    return (0, _react.useContext)(ExitContext);
+}
+var Stack = (0, _nativestack.createNativeStackNavigator)();
+function Navigator(ref) {
+    var onExit = ref.onExit;
+    return /*#__PURE__*/ (0, _jsxruntime.jsx)(ExitContext.Provider, {
+        value: onExit,
+        children: /*#__PURE__*/ (0, _jsxruntime.jsx)(_native.NavigationIndependentTree, {
+            children: /*#__PURE__*/ (0, _jsxruntime.jsx)(_native.NavigationContainer, {
+                children: /*#__PURE__*/ (0, _jsxruntime.jsx)(Stack.Navigator, {
+                    initialRouteName: "Home",
+                    children: /*#__PURE__*/ (0, _jsxruntime.jsx)(Stack.Screen, {
+                        name: "Home",
+                        component: _HomeScreen.default,
+                        options: {
+                            title: 'Mod B'
+                        }
+                    })
+                })
+            })
+        })
+    });
+}
+
+
+}),
+1256: (function (__unused_rspack_module, exports, __webpack_require__) {
+Object.defineProperty(exports, "__esModule", ({
+    value: true
+}));
+Object.defineProperty(exports, "default", ({
+    enumerable: true,
+    get: function() {
+        return HomeScreen;
+    }
+}));
+var _sliced_to_array = __webpack_require__(63095);
+var _jsxruntime = __webpack_require__(96320);
+var _native = __webpack_require__(46652);
+var _react = __webpack_require__(92704);
+var _reactnative = __webpack_require__(27683);
+var _navigation = __webpack_require__(64341);
+function HomeScreen() {
+    var navigation = (0, _native.useNavigation)();
+    var onExit = (0, _navigation.useExit)();
+    var _useState = _sliced_to_array._((0, _react.useState)(''), 2), name = _useState[0], setName = _useState[1];
+    (0, _react.useLayoutEffect)(()=>{
+        if (!onExit) return;
+        navigation.setOptions({
+            headerLeft: ()=>/*#__PURE__*/ (0, _jsxruntime.jsx)(_reactnative.Pressable, {
+                    onPress: onExit,
+                    hitSlop: 12,
+                    children: /*#__PURE__*/ (0, _jsxruntime.jsx)(_reactnative.Text, {
+                        style: styles.exitButtonText,
+                        children: "‹ Back"
+                    })
+                })
+        });
+    }, [
+        navigation,
+        onExit
+    ]);
+    return /*#__PURE__*/ (0, _jsxruntime.jsxs)(_reactnative.View, {
+        style: styles.container,
+        children: [
+            /*#__PURE__*/ (0, _jsxruntime.jsx)(_reactnative.TextInput, {
+                style: styles.input,
+                placeholder: "type your name",
+                value: name,
+                onChangeText: setName
+            }),
+            /*#__PURE__*/ (0, _jsxruntime.jsx)(_reactnative.Text, {
+                style: styles.text,
+                children: name ? `hello, ${name}` : 'waiting for input…'
+            })
+        ]
+    });
+}
+var styles = _reactnative.StyleSheet.create({
+    container: {
+        flex: 1,
+        padding: 24,
+        alignItems: 'center',
+        backgroundColor: '#fff2ec'
+    },
+    input: {
+        marginTop: 12,
+        width: 200,
+        borderWidth: 1,
+        borderColor: '#d9c3b8',
+        borderRadius: 8,
+        paddingHorizontal: 10,
+        paddingVertical: 6,
+        backgroundColor: '#fff'
+    },
+    text: {
+        marginTop: 8
+    },
+    exitButtonText: {
+        color: '#1e6fd9',
+        fontWeight: '600',
+        fontSize: 16
+    }
+});
+
+
+}),
+
+}]);//# sourceMappingURL=__federation_expose_Screen.chunk.bundle.map?platform=ios
